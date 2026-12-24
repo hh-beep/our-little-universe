@@ -1,0 +1,1 @@
+import{E as yy,f as Sm,g as Zs,l as Qs}from"./main-NRFEUKJZ.js";var a=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=Sm({type:t,selectors:[[`app-memories`]],decls:3,vars:0,template:function(e,r){e&1&&(Qs(0,`main`)(1,`h1`),yy(2,`Memories`),Zs()())},encapsulation:2})};export{a as Memories};

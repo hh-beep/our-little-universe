@@ -1,0 +1,1 @@
+import{E as yy,f as Sm,g as Zs,l as Qs}from"./main-NRFEUKJZ.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=Sm({type:e,selectors:[[`app-playlist`]],decls:3,vars:0,template:function(t,p){t&1&&(Qs(0,`main`)(1,`h1`),yy(2,`Playlist`),Zs()())},encapsulation:2})};export{s as Playlist};
