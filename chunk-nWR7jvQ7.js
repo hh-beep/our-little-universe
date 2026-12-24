@@ -1,1 +1,0 @@
-import{E as yy,f as Sm,g as Zs,l as Qs}from"./main-NRFEUKJZ.js";var i=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=Sm({type:e,selectors:[[`app-about-us`]],decls:3,vars:0,template:function(t,m){t&1&&(Qs(0,`main`)(1,`h1`),yy(2,`About Us`),Zs()())},encapsulation:2})};export{i as AboutUs};

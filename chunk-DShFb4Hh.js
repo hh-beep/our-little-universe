@@ -1,0 +1,1 @@
+import{N as jm,S as Xs,f as Js,s as Ay}from"./main-WBZDJ2JN.js";var i=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=jm({type:e,selectors:[[`app-about-us`]],decls:3,vars:0,template:function(t,m){t&1&&(Js(0,`main`)(1,`h1`),Ay(2,`About Us`),Xs()())},encapsulation:2})};export{i as AboutUs};

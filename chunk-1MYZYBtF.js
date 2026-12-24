@@ -1,0 +1,1 @@
+import{N as jm,S as Xs,f as Js,s as Ay}from"./main-WBZDJ2JN.js";var a=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=jm({type:t,selectors:[[`app-memories`]],decls:3,vars:0,template:function(e,r){e&1&&(Js(0,`main`)(1,`h1`),Ay(2,`Memories`),Xs()())},encapsulation:2})};export{a as Memories};
