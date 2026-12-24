@@ -1,0 +1,23 @@
+<article
+  class="ui-card"
+  [class.ui-card--interactive]="interactive()"
+  [class.ui-card--portrait]="ratio() === 'portrait'"
+>
+  <div class="ui-card__media">
+    <svg class="ui-card__ornament" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M60 108V46" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 82c-14 0-24-9-26-22 12 1 21 8 26 22Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 72c14 0 24-9 26-22-12 1-21 8-26 22Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 46c-10-10-10-24 0-34 10 10 10 24 0 34Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M48 46c-8-6-10-16-4-24 8 4 11 14 4 24Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M72 46c8-6 10-16 4-24-8 4-11 14-4 24Z" stroke="currentColor" stroke-width="0.8" />
+    </svg>
+    <ng-content select="[cardMedia]" />
+  </div>
+  <div class="ui-card__body">
+    <div class="ui-card__meta"><ng-content select="[cardMeta]" /></div>
+    <h3 class="ui-card__title"><ng-content select="[cardTitle]" /></h3>
+    <p class="ui-card__subtitle"><ng-content select="[cardSubtitle]" /></p>
+    <div class="ui-card__actions"><ng-content select="[cardActions]" /></div>
+  </div>
+</article>

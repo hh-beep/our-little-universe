@@ -1,0 +1,239 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.ds-hero {
+  max-width: 46rem;
+  margin-bottom: var(--space-9);
+
+  &__eyebrow {
+    margin-bottom: var(--space-5);
+    color: var(--color-text-subtle);
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--color-ivory);
+
+    em {
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-rose);
+    }
+  }
+
+  &__lead {
+    max-width: 34rem;
+    margin-top: var(--space-5);
+    font-size: var(--text-subtitle);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+}
+
+.ds-ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  color: var(--color-border-accent);
+
+  &__line {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  &__symbol {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.ds-section {
+  padding-block: var(--space-7);
+  border-top: var(--border-hairline);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+
+    > .mono-label:last-child {
+      margin-left: auto;
+      color: var(--color-text-subtle);
+    }
+  }
+
+  &__index {
+    color: var(--color-moss);
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-title);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+}
+
+.ds-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+}
+
+.ds-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  &__chip {
+    height: 5rem;
+    border: var(--border-hairline);
+  }
+
+  &__hex {
+    color: var(--color-ivory);
+  }
+
+  &__name {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  &__var {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: var(--color-text-subtle);
+  }
+}
+
+.ds-type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 46rem;
+
+  &__display {
+    font-size: var(--text-title);
+    font-weight: 300;
+    line-height: 1.05;
+
+    em {
+      color: var(--color-rose);
+      font-style: italic;
+    }
+  }
+
+  &__mono {
+    color: var(--color-text-subtle);
+  }
+
+  &__body {
+    font-size: var(--text-subtitle);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+}
+
+.ds-cursor {
+  color: var(--color-rose);
+  animation: ds-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes ds-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ds-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.ds-card__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) contrast(0.96);
+  transition:
+    filter var(--transition-slow),
+    transform var(--transition-slow);
+
+  app-ui-card:hover & {
+    filter: saturate(0.9) contrast(1);
+    transform: scale(1.02);
+  }
+}
+
+.ds-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  &__frame {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 34rem;
+    padding: var(--space-6);
+  }
+
+  &__copyline {
+    font-size: var(--text-subtitle);
+    font-style: italic;
+    color: var(--color-ivory);
+  }
+
+  &__symbols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    color: rgb(var(--rgb-rose) / 0.7);
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  &__retro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__hint {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+}
+
+@media (max-width: 600px) {
+  .ds-section__head > .mono-label:last-child {
+    width: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,25 @@
+<header class="site-nav">
+  <div class="container site-nav__inner">
+    <a class="site-nav__brand" routerLink="/" aria-label="Our Little Universe — início">
+      <span class="site-nav__monogram">my lady</span>
+      <span class="site-nav__divider" aria-hidden="true"></span>
+      <span class="mono-label site-nav__caption">our little universe</span>
+    </a>
+
+    <nav class="site-nav__links" aria-label="Navegação principal">
+      @for (item of items; track item.path) {
+        <a
+          class="site-nav__link"
+          [routerLink]="item.path"
+          routerLinkActive="site-nav__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          #rla="routerLinkActive"
+          [attr.aria-current]="rla.isActive ? 'page' : null"
+        >
+          <span class="site-nav__index" aria-hidden="true">{{ item.index }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+</header>

@@ -1,3 +1,56 @@
-<main>
-  <h1>Home</h1>
-</main>
+<section class="home-hero" aria-labelledby="home-title">
+  <p class="mono-label home-hero__eyebrow">OUR LITTLE UNIVERSE · UM ARQUIVO ÍNTIMO</p>
+
+  <div class="home-hero__heading">
+    <h1 id="home-title" class="home-hero__title">Our <em>Little</em> Universe</h1>
+    <svg class="home-hero__ornament" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M60 108V46" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 82c-14 0-24-9-26-22 12 1 21 8 26 22Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 72c14 0 24-9 26-22-12 1-21 8-26 22Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M60 46c-10-10-10-24 0-34 10 10 10 24 0 34Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M48 46c-8-6-10-16-4-24 8 4 11 14 4 24Z" stroke="currentColor" stroke-width="0.8" />
+      <path d="M72 46c8-6 10-16 4-24-8 4-11 14-4 24Z" stroke="currentColor" stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <hr class="hairline-rule" />
+
+  <p class="home-hero__message">
+    Um pequeno universo feito de música, silêncio e tempo devagar. Aqui ficam as canções que nos
+    acompanham e os momentos que merecem permanecer.
+  </p>
+
+  <div class="home-hero__actions">
+    <a uiButton variant="primary" routerLink="/playlist">Entrar na playlist ↗</a>
+    <span class="mono-label home-hero__note">10 FAIXAS · 05 BANDAS · SEM PRESSA</span>
+  </div>
+</section>
+
+<section class="home-feature frame" aria-labelledby="home-feature-title">
+  <div class="home-feature__head">
+    <span class="mono-label">PLAYLIST / DESTAQUE</span>
+    <span class="mono-label home-feature__count">01 — 10</span>
+  </div>
+
+  <div class="home-feature__layout">
+    <div class="home-stack" aria-label="Capas dos álbuns em destaque">
+      @for (cover of covers; track cover.src) {
+        <img class="home-stack__cover" [src]="cover.src" [alt]="cover.alt" loading="lazy" />
+      }
+    </div>
+
+    <div class="home-feature__copy">
+      <h2 id="home-feature-title" class="home-feature__title">A trilha <em>de nós</em></h2>
+      <p class="home-feature__text">
+        Cada faixa guarda um som, um álbum e um pedaço de tempo. Percorra as capas e deixe a
+        playlist abrir o caminho.
+      </p>
+      <a uiButton variant="ghost" routerLink="/playlist">Ver todas as faixas ↗</a>
+    </div>
+  </div>
+</section>
+
+<p class="home-signoff">
+  <span class="mono-label">OUR LITTLE UNIVERSE</span>
+  <span class="home-signoff__symbol" aria-hidden="true">✦ &nbsp; ♡</span>
+</p>

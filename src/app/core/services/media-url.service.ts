@@ -21,6 +21,15 @@ export class MediaUrlService {
     });
   }
 
+  /** Monta a URL de uma imagem visual (ex.: 'photos/me.jpg') no repositório de assets. */
+  imageUrl(path: string): string {
+    const base = this.config.baseUrl.replace(/\/+$/, '');
+    const prefix = this.config.imagesPrefix.replace(/^\/+|\/+$/g, '');
+    const segments = path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+
+    return `${base}/${prefix}/${segments}`;
+  }
+
   private resolve(template: string, params: Record<string, string>): string {
     const path = template.replace(/\{(\w+)\}/g, (_match, key: string) =>
       encodeURIComponent(params[key] ?? ''),

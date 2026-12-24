@@ -1,0 +1,238 @@
+:host {
+  display: block;
+}
+
+.home-hero {
+  max-width: 46rem;
+
+  &__eyebrow {
+    margin-bottom: var(--space-5);
+    color: var(--color-text-subtle);
+  }
+
+  &__heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--color-ivory);
+
+    em {
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-rose);
+    }
+  }
+
+  &__ornament {
+    flex: 0 0 auto;
+    width: 4.25rem;
+    height: 4.25rem;
+    margin-bottom: var(--space-3);
+    color: rgb(var(--rgb-rose) / 0.55);
+  }
+
+  .hairline-rule {
+    margin-block: var(--space-6);
+  }
+
+  &__message {
+    max-width: 34rem;
+    font-size: var(--text-subtitle);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  &__note {
+    color: var(--color-text-subtle);
+  }
+}
+
+.home-feature {
+  margin-top: var(--space-9);
+  padding: var(--space-6);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-hairline);
+  }
+
+  &__count {
+    color: var(--color-moss);
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-7);
+    padding-top: var(--space-6);
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-title);
+    font-weight: 300;
+    line-height: 1.05;
+
+    em {
+      font-style: italic;
+      color: var(--color-rose);
+    }
+  }
+
+  &__text {
+    max-width: 26rem;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+}
+
+.home-stack {
+  --lead-size: 12.5rem;
+  --side-size: 9rem;
+  --lead-x: -2.5rem;
+  --lead-y: 0.75rem;
+  --upper-x: 5.5rem;
+  --upper-y: -3.25rem;
+  --lower-x: 5rem;
+  --lower-y: 4rem;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18rem;
+
+  &__cover {
+    position: absolute;
+    width: var(--side-size);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--border-hairline);
+    box-shadow: 0 12px 32px rgb(var(--rgb-charcoal) / 0.65);
+    filter: saturate(0.78) contrast(0.96);
+    transition:
+      filter var(--transition-slow),
+      transform var(--transition-slow);
+  }
+
+  &:hover &__cover {
+    filter: saturate(0.92) contrast(1);
+  }
+
+  &__cover:nth-child(1) {
+    z-index: 2;
+    width: var(--lead-size);
+    transform: translate(var(--lead-x), var(--lead-y)) rotate(-2deg);
+  }
+
+  &__cover:nth-child(2) {
+    z-index: 1;
+    transform: translate(var(--upper-x), var(--upper-y)) rotate(5deg);
+    opacity: 0.9;
+  }
+
+  &__cover:nth-child(3) {
+    z-index: 1;
+    transform: translate(var(--lower-x), var(--lower-y)) rotate(-4deg);
+    opacity: 0.9;
+  }
+
+  &:hover &__cover:nth-child(1) {
+    transform: translate(var(--lead-x), calc(var(--lead-y) - 0.5rem)) rotate(-1deg);
+  }
+}
+
+.home-signoff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline);
+
+  &__symbol {
+    color: var(--color-text-subtle);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-feature__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    &__heading {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    &__ornament {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 0;
+    }
+
+    .hairline-rule {
+      margin-block: var(--space-5);
+    }
+
+    &__actions {
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+  }
+
+  .home-feature {
+    margin-top: var(--space-7);
+    padding: var(--space-4);
+  }
+
+  .home-stack {
+    --lead-size: 8.5rem;
+    --side-size: 6.25rem;
+    --lead-x: -2.25rem;
+    --lead-y: 0.5rem;
+    --upper-x: 3.75rem;
+    --upper-y: -2.5rem;
+    --lower-x: 3.5rem;
+    --lower-y: 2.75rem;
+
+    min-height: 13rem;
+  }
+}

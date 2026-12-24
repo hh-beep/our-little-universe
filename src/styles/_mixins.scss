@@ -1,0 +1,47 @@
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@mixin hairline-frame {
+  border: var(--border-hairline);
+  background: var(--color-surface);
+}
+
+@mixin corner-marks {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--color-border-accent);
+    border-left: 1px solid var(--color-border-accent);
+  }
+
+  &::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid var(--color-border-accent);
+    border-bottom: 1px solid var(--color-border-accent);
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 1px solid rgb(var(--rgb-rose) / 0.9);
+    outline-offset: 3px;
+  }
+}

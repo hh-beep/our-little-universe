@@ -8,7 +8,7 @@ Website pessoal em Angular 22 (frontend puro), com foco em uma experiência musi
 - `src/app/core/models/` — modelos `Album` e `Track`.
 - `src/app/core/services/` — `MediaUrlService`, `AudioPlayerService` (HTML Audio API) e `StorageService` (LocalStorage).
 - `src/app/features/` — `home`, `playlist`, `memories`, `about-us` e `not-found`.
-- `.github/workflows/deploy.yml` — build e publicação no GitHub Pages (`hh-beep.github.io`).
+- `.github/workflows/deploy.yml` — build e publicação no GitHub Pages (`https://hh-beep.github.io/our-little-universe/`).
 
 ## Desenvolvimento
 

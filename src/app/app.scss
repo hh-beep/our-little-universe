@@ -1,0 +1,20 @@
+.app-main {
+  min-height: calc(100vh - var(--nav-height) - 4.5rem);
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.app-footer {
+  border-top: var(--border-hairline);
+  background: var(--color-surface-strong);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-4);
+  }
+
+  &__symbols {
+    color: var(--color-text-subtle);
+  }
+}

@@ -1,0 +1,127 @@
+@use '../../../styles/mixins' as *;
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: var(--border-hairline);
+  background: rgb(var(--rgb-charcoal) / 0.86);
+  backdrop-filter: blur(10px);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: var(--nav-height);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    @include focus-ring;
+  }
+
+  &__monogram {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-ivory);
+    transition: color var(--transition-fast);
+  }
+
+  &__brand:hover &__monogram {
+    color: var(--color-rose);
+  }
+
+  &__divider {
+    width: 1px;
+    height: 1.25rem;
+    background: var(--color-border-strong);
+  }
+
+  &__caption {
+    color: var(--color-text-subtle);
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  &__link {
+    @include mono-label;
+    @include focus-ring;
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: var(--color-border-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-fast);
+    }
+
+    &:hover,
+    &--active {
+      color: var(--color-ivory);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__index {
+    font-size: 0.5625rem;
+    color: var(--color-moss);
+  }
+}
+
+@media (max-width: 760px) {
+  .site-nav {
+    &__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-block: var(--space-3) 0;
+    }
+
+    &__caption,
+    &__divider {
+      display: none;
+    }
+
+    &__links {
+      gap: var(--space-4);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: var(--space-2);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    &__index {
+      display: none;
+    }
+  }
+}

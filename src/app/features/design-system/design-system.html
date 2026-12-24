@@ -1,0 +1,117 @@
+<section class="ds-hero" aria-labelledby="ds-title">
+  <p class="mono-label ds-hero__eyebrow">OUR LITTLE UNIVERSE / VISUAL SYSTEM · 01</p>
+  <h1 id="ds-title" class="ds-hero__title">Our <em>Little</em> Universe</h1>
+  <p class="ds-hero__lead">
+    Um arquivo íntimo de som, memória e melancolia — linhas finas, papel envelhecido e ruído de fita.
+  </p>
+  <div class="ds-ornament-rule" aria-hidden="true">
+    <span class="ds-ornament-rule__line"></span>
+    <svg class="ds-ornament-rule__symbol" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="0.7" />
+    </svg>
+    <span class="ds-ornament-rule__line"></span>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="ds-palette">
+  <div class="ds-section__head">
+    <span class="mono-label ds-section__index">01</span>
+    <h2 id="ds-palette" class="ds-section__title">Paleta</h2>
+    <span class="mono-label">Cinco cores · variações por alpha</span>
+  </div>
+  <div class="ds-palette">
+    @for (color of palette; track color.hex) {
+      <div class="ds-swatch">
+        <div class="ds-swatch__chip" [style.background]="color.hex"></div>
+        <span class="mono-label ds-swatch__hex">{{ color.hex }}</span>
+        <span class="ds-swatch__name">{{ color.name }}</span>
+        <span class="mono-label ds-swatch__var">{{ color.variable }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="ds-type">
+  <div class="ds-section__head">
+    <span class="mono-label ds-section__index">02</span>
+    <h2 id="ds-type" class="ds-section__title">Tipografia</h2>
+    <span class="mono-label">Cormorant Garamond + IBM Plex Mono</span>
+  </div>
+  <div class="ds-type">
+    <p class="ds-type__display">Sextape <em>&amp; Cherry Waves</em></p>
+    <p class="mono-label ds-type__mono">TRACK 03 · 04:51 · 33⅓ RPM · ARCHIVE/001</p>
+    <p class="ds-type__body">
+      A tipografia serifada conduz o tom editorial e romântico; o monoespaçado registra dados como
+      um diário de fita, discreto e quase técnico <span class="ds-cursor" aria-hidden="true">_</span>
+    </p>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="ds-buttons">
+  <div class="ds-section__head">
+    <span class="mono-label ds-section__index">03</span>
+    <h2 id="ds-buttons" class="ds-section__title">Botões</h2>
+    <span class="mono-label">Hover · focus · disabled</span>
+  </div>
+  <div class="ds-buttons">
+    <button type="button" uiButton variant="primary">Reproduzir</button>
+    <button type="button" uiButton variant="ghost">Ver capa</button>
+    <button type="button" uiButton variant="quiet">Ignorar</button>
+    <button type="button" uiButton variant="ghost" size="sm">Pequeno</button>
+    <button type="button" uiButton variant="primary" disabled>Indisponível</button>
+    <a uiButton variant="ghost" routerLink="/playlist">Ir para Playlist ↗</a>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="ds-cards">
+  <div class="ds-section__head">
+    <span class="mono-label ds-section__index">04</span>
+    <h2 id="ds-cards" class="ds-section__title">Cards</h2>
+    <span class="mono-label">Capa real · ornamento · slot de imagem</span>
+  </div>
+  <div class="ds-cards">
+    <app-ui-card [interactive]="true">
+      <img cardMedia class="ds-card__image" [src]="cover" alt="Capa do álbum Private Music, de Deftones" />
+      <span cardMeta>DEFTONES / 01</span>
+      <span cardTitle>Private Music</span>
+      <span cardSubtitle>i think about you all the time</span>
+      <span cardActions><button type="button" uiButton variant="quiet" size="sm">Abrir faixa ↗</button></span>
+    </app-ui-card>
+
+    <app-ui-card>
+      <span cardMeta>ORNAMENTO / —</span>
+      <span cardTitle>Lírio em linha</span>
+      <span cardSubtitle>Moldura fina e marcação de canto sem imagem</span>
+    </app-ui-card>
+
+    <app-ui-card ratio="portrait">
+      <span cardMeta>ESCULTURA / SLOT</span>
+      <span cardTitle>Espaço reservado</span>
+      <span cardSubtitle>Aguardando fotografia granulada no repositório de assets</span>
+    </app-ui-card>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="ds-details">
+  <div class="ds-section__head">
+    <span class="mono-label ds-section__index">05</span>
+    <h2 id="ds-details" class="ds-section__title">Texturas &amp; detalhes</h2>
+    <span class="mono-label">Grão · molduras · símbolos · retrô</span>
+  </div>
+  <div class="ds-details">
+    <div class="ds-details__frame frame">
+      <span class="mono-label">FRAME / 1PX · HAIRLINE · CORNER MARKS</span>
+      <p class="ds-details__copyline">analog texture · 33⅓ rpm · ✦ &nbsp; ♡</p>
+    </div>
+    <div class="ds-details__symbols" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 29V12M16 20c-6 0-10-4-11-9 5 0 9 3 11 9ZM16 17c6 0 10-4 11-9-5 0-9 3-11 9ZM16 12c-4-4-4-10 0-14 4 4 4 10 0 14Z" stroke="currentColor" stroke-width="0.8"/></svg>
+      <svg viewBox="0 0 32 32" fill="none"><path d="M22 4a12 12 0 1 0 6 22 10 10 0 1 1-6-22Z" stroke="currentColor" stroke-width="0.8"/></svg>
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26" stroke="currentColor" stroke-width="0.7"/><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="0.7"/></svg>
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" stroke="currentColor" stroke-width="0.7"/><path d="M9 9h14v14H9z" stroke="currentColor" stroke-width="0.5"/></svg>
+    </div>
+    <div class="ds-details__retro">
+      <span class="mono-label">SYS://OUR-LITTLE-UNIVERSE &nbsp;·&nbsp; INDEX 001/010 &nbsp;·&nbsp; <span class="ds-cursor" aria-hidden="true">_</span></span>
+      <p class="ds-details__hint">Passe o cursor ou navegue por Tab para ver os estados de hover e focus.</p>
+    </div>
+  </div>
+</section>
